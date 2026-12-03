@@ -1992,9 +1992,9 @@ end)()
 end
 
 
-local KEY_PORTAL_URL = "https://yinyangkeysystemnick.up.railway.app/"
-local KEY_VALIDATE_URL = KEY_PORTAL_URL .. "api/validate?key="
-local KEY_CACHE_FILE = "SAE_EvadeBeta_Key.txt"
+local KEY_PORTAL_URL = "nullx"
+local KEY_PORTAL_URL = "https://ads.pandauth.com/getkey/" .. PANDA_SERVICE
+local KEY_CACHE_FILE = "NullX_Key.txt"
 local KeyHttpService = game:GetService("HttpService")
 local KeyTweenService = game:GetService("TweenService")
 
@@ -2238,17 +2238,28 @@ function clearCachedKey()
     end
 end
 
+local KEY_PORTAL_URL = "nullx"
+
 function validateAccessKey(value)
     local key = normalizeAccessKey(value)
     if not isAccessKeyFormat(key) then
         return false, "INVALID FORMAT"
     end
 
+    -- Obtiene el HWID del ejecutor (obligatorio en PandaAuth)
+    local hwid = (gethwid and gethwid()) or game:GetService("RbxAnalyticsService"):GetClientId()
+    local validationUrl = string.format(
+        "https://pandauth.com",
+        PANDA_SERVICE,
+        KeyHttpService:UrlEncode(key),
+        KeyHttpService:UrlEncode(hwid)
+    )
+
     local requestFunction = (syn and syn.request) or http_request or request or (fluxus and fluxus.request)
     local ok, responseBody = pcall(function()
         if requestFunction then
             local response = requestFunction({
-                Url = KEY_VALIDATE_URL .. KeyHttpService:UrlEncode(key),
+                Url = validationUrl,
                 Method = "GET",
             })
 
@@ -2258,7 +2269,7 @@ function validateAccessKey(value)
             return response.Body
         end
 
-        return game:HttpGet(KEY_VALIDATE_URL .. KeyHttpService:UrlEncode(key))
+        return game:HttpGet(validationUrl)
     end)
 
     if not ok or type(responseBody) ~= "string" then
@@ -2273,7 +2284,8 @@ function validateAccessKey(value)
         return false, "INVALID RESPONSE"
     end
 
-    if data.valid == true then
+    -- Verifica la respuesta oficial de PandaAuth
+    if data.status == true or data.V2_Authentication == "success" then
         return true, "KEY ACCEPTED"
     end
 
@@ -2282,7 +2294,6 @@ end
 
 -- Kit visual compartido por la ventana de la key y la de comunidad
 YinKeyUI = YinKeyUI or {}
-
 function YinKeyUI.new(className, props, parent)
     local obj = Instance.new(className)
     for k, v in pairs(props or {}) do
@@ -2665,17 +2676,17 @@ function createKeySystemUI()
         ZIndex = 5,
     }, formatChip)
 
-    local function refreshFormat()
+        local function refreshFormat()
         local key = normalizeAccessKey(input.Text)
         local blocks = 0
-        local rest = key:match("^YINYANG%-(.*)$")
+        local rest = key:match("^NULLX%-(.*)$")
         if rest then
             for part in rest:gmatch("[^%-]+") do
-                if part:match("^%w%w%w$") then blocks = blocks + 1 end
+                if #part >= 3 then blocks = blocks + 1 end
             end
         end
         local ready = isAccessKeyFormat(key)
-        formatText.Text = math.min(blocks, 5) .. "/5"
+        formatText.Text = tostring(#key)
         formatText.TextColor3 = ready and K.OK or T.TextDim
         formatDot.BackgroundColor3 = ready and K.OK or (key ~= "" and K.WORK or T.TextDim)
         markSteps(ready and 3 or (key ~= "" and 2 or 1))
@@ -2795,14 +2806,15 @@ function createKeySystemUI()
     local closed = false
     local busy = false
     local currentStatusKind = "secure"
+    local PANDA_ADS_URL = "https://ads.pandauth.com/getkey/nullx"
 
     local function renderKeyStatus(kind)
         if kind == "secure" then return keyText("secure") end
         if kind == "revalidating" then return keyText("revalidating") end
         if kind == "contacting" then return keyText("contacting") end
         if kind == "accepted" then return keyText("accepted") .. " — " .. keyText("loading") end
-        if kind == "link_copied" then return keyText("link_copied") .. " — " .. KEY_PORTAL_URL end
-        if kind == "portal" then return keyText("portal") .. ": " .. KEY_PORTAL_URL end
+        if kind == "link_copied" then return keyText("link_copied") .. " — " .. PANDA_ADS_URL end
+        if kind == "portal" then return keyText("portal") .. ": " .. PANDA_ADS_URL end
         if kind == "no_file_support" then return keyText("no_file_support") end
         if kind == "invalid_format" then return keyText("invalid_format") end
         if kind == "server_unavailable" then return keyText("server_unavailable") end
@@ -2899,7 +2911,7 @@ function createKeySystemUI()
         if valid then
             saveCachedKey(input.Text)
             authorized = true
-            getgenv().EvadeBetaKeyValidated = true
+            getgenv().NullXKeyValidated = true
             setKeyStatus("accepted", K.OK)
             checkButton.Text = keyText("access_granted")
             K.tween(checkButton, 0.25, {BackgroundColor3 = K.OK})
@@ -2941,7 +2953,7 @@ function createKeySystemUI()
 
     linkButton.Activated:Connect(function()
         if setclipboard then
-            pcall(setclipboard, KEY_PORTAL_URL)
+            pcall(setclipboard, PANDA_ADS_URL)
             setKeyStatus("link_copied", K.OK)
         else
             setKeyStatus("portal", K.WORK)
@@ -2981,11 +2993,11 @@ function createKeySystemUI()
 end
 
 local SOCIAL_LINKS = {
-    { name = "RunNext", icon = "rbxthumb://type=GameIcon&id=9743680143&w=150&h=150", placeId = 76719739627719, universeId = 9743680143,
+    { name = "NullX Studios", icon = "rbxthumb://type=GameIcon&id=9743680143&w=150&h=150", placeId = 76719739627719, universeId = 9743680143,
       banner = "rbxthumb://type=GameThumbnail&id=76719739627719&w=768&h=432",
       url = "https://www.roblox.com/share?code=c2a313ae1b645343a7a62721277b53de&type=ExperienceDetails",
       color = Color3.fromRGB(255, 255, 255), color2 = Color3.fromRGB(190, 190, 190), textColor = Color3.fromRGB(12, 12, 12),
-      descES = "Nuestro juego en Roblox", descEN = "Our game on Roblox" },
+      descES = "Nuestro juego en Roblox • NullX Studios", descEN = "Our game on Roblox • NullX Studios" },
 }
 
 function showSocialPromoUI()
