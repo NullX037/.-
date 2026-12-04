@@ -1992,9 +1992,9 @@ end)()
 end
 
 
-local KEY_PORTAL_URL = "nullx"
-local KEY_PORTAL_URL = "https://ads.pandauth.com/getkey/" .. PANDA_SERVICE
-local KEY_CACHE_FILE = "NullX_Key.txt"
+local KEY_PORTAL_URL = "https://yinyangkeysystemnick.up.railway.app/"
+local KEY_VALIDATE_URL = KEY_PORTAL_URL .. "api/validate?key="
+local KEY_CACHE_FILE = "SAE_EvadeBeta_Key.txt"
 local KeyHttpService = game:GetService("HttpService")
 local KeyTweenService = game:GetService("TweenService")
 
@@ -2238,28 +2238,17 @@ function clearCachedKey()
     end
 end
 
-local KEY_PORTAL_URL = "nullx"
-
 function validateAccessKey(value)
     local key = normalizeAccessKey(value)
     if not isAccessKeyFormat(key) then
         return false, "INVALID FORMAT"
     end
 
-    -- Obtiene el HWID del ejecutor (obligatorio en PandaAuth)
-    local hwid = (gethwid and gethwid()) or game:GetService("RbxAnalyticsService"):GetClientId()
-    local validationUrl = string.format(
-        "https://pandauth.com",
-        PANDA_SERVICE,
-        KeyHttpService:UrlEncode(key),
-        KeyHttpService:UrlEncode(hwid)
-    )
-
     local requestFunction = (syn and syn.request) or http_request or request or (fluxus and fluxus.request)
     local ok, responseBody = pcall(function()
         if requestFunction then
             local response = requestFunction({
-                Url = validationUrl,
+                Url = KEY_VALIDATE_URL .. KeyHttpService:UrlEncode(key),
                 Method = "GET",
             })
 
@@ -2269,7 +2258,7 @@ function validateAccessKey(value)
             return response.Body
         end
 
-        return game:HttpGet(validationUrl)
+        return game:HttpGet(KEY_VALIDATE_URL .. KeyHttpService:UrlEncode(key))
     end)
 
     if not ok or type(responseBody) ~= "string" then
@@ -2284,8 +2273,7 @@ function validateAccessKey(value)
         return false, "INVALID RESPONSE"
     end
 
-    -- Verifica la respuesta oficial de PandaAuth
-    if data.status == true or data.V2_Authentication == "success" then
+    if data.valid == true then
         return true, "KEY ACCEPTED"
     end
 
@@ -2294,6 +2282,7 @@ end
 
 -- Kit visual compartido por la ventana de la key y la de comunidad
 YinKeyUI = YinKeyUI or {}
+
 function YinKeyUI.new(className, props, parent)
     local obj = Instance.new(className)
     for k, v in pairs(props or {}) do
@@ -2676,17 +2665,17 @@ function createKeySystemUI()
         ZIndex = 5,
     }, formatChip)
 
-        local function refreshFormat()
+    local function refreshFormat()
         local key = normalizeAccessKey(input.Text)
         local blocks = 0
-        local rest = key:match("^NULLX%-(.*)$")
+        local rest = key:match("^YINYANG%-(.*)$")
         if rest then
             for part in rest:gmatch("[^%-]+") do
-                if #part >= 3 then blocks = blocks + 1 end
+                if part:match("^%w%w%w$") then blocks = blocks + 1 end
             end
         end
         local ready = isAccessKeyFormat(key)
-        formatText.Text = tostring(#key)
+        formatText.Text = math.min(blocks, 5) .. "/5"
         formatText.TextColor3 = ready and K.OK or T.TextDim
         formatDot.BackgroundColor3 = ready and K.OK or (key ~= "" and K.WORK or T.TextDim)
         markSteps(ready and 3 or (key ~= "" and 2 or 1))
@@ -2806,15 +2795,14 @@ function createKeySystemUI()
     local closed = false
     local busy = false
     local currentStatusKind = "secure"
-    local PANDA_ADS_URL = "https://ads.pandauth.com/getkey/nullx"
 
     local function renderKeyStatus(kind)
         if kind == "secure" then return keyText("secure") end
         if kind == "revalidating" then return keyText("revalidating") end
         if kind == "contacting" then return keyText("contacting") end
         if kind == "accepted" then return keyText("accepted") .. " — " .. keyText("loading") end
-        if kind == "link_copied" then return keyText("link_copied") .. " — " .. PANDA_ADS_URL end
-        if kind == "portal" then return keyText("portal") .. ": " .. PANDA_ADS_URL end
+        if kind == "link_copied" then return keyText("link_copied") .. " — " .. KEY_PORTAL_URL end
+        if kind == "portal" then return keyText("portal") .. ": " .. KEY_PORTAL_URL end
         if kind == "no_file_support" then return keyText("no_file_support") end
         if kind == "invalid_format" then return keyText("invalid_format") end
         if kind == "server_unavailable" then return keyText("server_unavailable") end
@@ -2911,7 +2899,7 @@ function createKeySystemUI()
         if valid then
             saveCachedKey(input.Text)
             authorized = true
-            getgenv().NullXKeyValidated = true
+            getgenv().EvadeBetaKeyValidated = true
             setKeyStatus("accepted", K.OK)
             checkButton.Text = keyText("access_granted")
             K.tween(checkButton, 0.25, {BackgroundColor3 = K.OK})
@@ -2953,7 +2941,7 @@ function createKeySystemUI()
 
     linkButton.Activated:Connect(function()
         if setclipboard then
-            pcall(setclipboard, PANDA_ADS_URL)
+            pcall(setclipboard, KEY_PORTAL_URL)
             setKeyStatus("link_copied", K.OK)
         else
             setKeyStatus("portal", K.WORK)
@@ -2993,11 +2981,11 @@ function createKeySystemUI()
 end
 
 local SOCIAL_LINKS = {
-    { name = "NullX Studios", icon = "rbxthumb://type=GameIcon&id=9743680143&w=150&h=150", placeId = 76719739627719, universeId = 9743680143,
+    { name = "RunNext", icon = "rbxthumb://type=GameIcon&id=9743680143&w=150&h=150", placeId = 76719739627719, universeId = 9743680143,
       banner = "rbxthumb://type=GameThumbnail&id=76719739627719&w=768&h=432",
       url = "https://www.roblox.com/share?code=c2a313ae1b645343a7a62721277b53de&type=ExperienceDetails",
       color = Color3.fromRGB(255, 255, 255), color2 = Color3.fromRGB(190, 190, 190), textColor = Color3.fromRGB(12, 12, 12),
-      descES = "Nuestro juego en Roblox • NullX Studios", descEN = "Our game on Roblox • NullX Studios" },
+      descES = "Nuestro juego en Roblox", descEN = "Our game on Roblox" },
 }
 
 function showSocialPromoUI()
@@ -3868,21 +3856,8 @@ function YYPlayIntro()
     end
 end
 
-local ENABLE_KEY_SYSTEM_UI = true
--- v83 (pedido de Nick): estos usuarios no ven la ventana de key ni tienen que verificar (solo ellos)
-do
-    local SIN_KEY = { ["vx6x7x"] = true, ["sephtis_morana"] = true }
-    local nombre = ""
-    pcall(function() nombre = string.lower(game:GetService("Players").LocalPlayer.Name) end)
-    if SIN_KEY[nombre] then ENABLE_KEY_SYSTEM_UI = false end
-end
-
--- Sistema key DESACTIVADO (no se borró nada): no se abre la ventana de key ni se pide validar. Para volver a
--- activarlo, sacar el "false and" de la línea de abajo. La intro y la ventana de Discord (más abajo) siguen igual.
-if ENABLE_KEY_SYSTEM_UI and not createKeySystemUI() then
-    warn("YIN YANG KEY: closed without a valid key")
-    return
-end
+--// Key system disabled: continue loading without showing the key prompt or validating a key.
+local ENABLE_KEY_SYSTEM_UI = false
 
 -- v76 (pedido de Nick): despues de verificar la key, mini ventana de Yin Yang & Hydra para unirse al Discord (si quieren).
 -- Blanco y negro, sin emojis, traducida segun el idioma de la cuenta. No frena la carga del script (va en task.spawn).
@@ -4736,7 +4711,7 @@ function GetSavedTheme()
     return theme
 end
 
-local UI = _G.YinYang:CreateWindow("Yin Yang", GetSavedTheme(), {
+local UI = _G.YinYang:CreateWindow("NullX | Evade", GetSavedTheme(), {
     Chat = true,
     FanArt = true,
 })
@@ -4773,45 +4748,18 @@ pcall(function()
     end
 end)
 
--- Reemplaza unicamente el titulo principal por la imagen indicada.
--- La libreria se crea de forma asincrona, por eso se busca durante unos segundos.
+--// Keep the main window title branded as NullX | Evade.
 task.spawn(function()
     local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
-    local titleLabel = nil
-
     for attempt = 1, 40 do
         for _, instance in ipairs(PlayerGui:GetDescendants()) do
             if instance:IsA("TextLabel")
-                and instance.Text == "Yin Yang"
-                and math.abs(instance.Position.Y.Offset) <= 15
-                and instance.Parent
-                and not instance:FindFirstChild("YinYangTitleImage") then
-                titleLabel = instance
-                break
+                and (instance.Text == "NullX | Evade" or instance.Text == "Yin Yang") then
+                instance.Text = "NullX | Evade"
             end
         end
-
-        if titleLabel then break end
         task.wait(0.25)
     end
-
-    if not titleLabel then
-        warn("[Yin Yang] No se encontro el TextLabel del titulo principal; no se modifico la interfaz.")
-        return
-    end
-
-    titleLabel.Text = ""
-
-    local titleImage = YYKitMake("ImageLabel")
-    titleImage.Name = "YinYangTitleImage"
-    titleImage.Position = titleLabel.Position
-    titleImage.Size = titleLabel.Size
-    titleImage.AnchorPoint = titleLabel.AnchorPoint
-    titleImage.BackgroundTransparency = 1
-    titleImage.Image = "rbxassetid://139893075722317"
-    titleImage.ScaleType = Enum.ScaleType.Fit
-    titleImage.ZIndex = titleLabel.ZIndex + 1
-    titleImage.Parent = titleLabel.Parent
 end)
 
 -- v95 (pedido de Nick): la cámara delantera puede ir dentro del botón de cámara del juego (v68, por defecto) o como
@@ -5307,6 +5255,84 @@ local TabMap = UI:CreateTab("Map", "rbxassetid://76128319171861")
 local TabExtra = UI:CreateTab("Extra", "rbxassetid://84307555003447")
 local TabEmote = UI:CreateTab("Emote", "rbxassetid://97339999657987")
 local TabAvatar = UI:CreateTab("Avatar", "Avatar", "rbxassetid://91028192488544")
+local TabCredits = UI:CreateTab("Credits", "Credits", "rbxassetid://113840719109563")
+do
+    local page = TabCredits.Page
+    local layout = page:FindFirstChildOfClass("UIListLayout")
+    if not layout then
+        layout = Instance.new("UIListLayout")
+        layout.Padding = UDim.new(0, 8)
+        layout.SortOrder = Enum.SortOrder.LayoutOrder
+        layout.Parent = page
+    end
+
+    local sectionTitle = Instance.new("TextLabel")
+    sectionTitle.Name = "NullXCreditsHeader"
+    sectionTitle.BackgroundTransparency = 1
+    sectionTitle.Size = UDim2.new(1, -12, 0, 34)
+    sectionTitle.Font = Enum.Font.GothamBold
+    sectionTitle.Text = "Colaboración con NullX"
+    sectionTitle.TextColor3 = Color3.fromRGB(245, 245, 250)
+    sectionTitle.TextSize = 16
+    sectionTitle.TextXAlignment = Enum.TextXAlignment.Left
+    sectionTitle.LayoutOrder = 0
+    sectionTitle.Parent = page
+
+    local function addCredit(title, description, imageId, order)
+        local card = Instance.new("Frame")
+        card.Name = "NullXCredit_" .. tostring(order)
+        card.Size = UDim2.new(1, -12, 0, 76)
+        card.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
+        card.BackgroundTransparency = 0.12
+        card.BorderSizePixel = 0
+        card.LayoutOrder = order
+        card.Parent = page
+        Instance.new("UICorner", card).CornerRadius = UDim.new(0, 10)
+
+        local avatar = Instance.new("ImageLabel")
+        avatar.Name = "Avatar"
+        avatar.BackgroundTransparency = 1
+        avatar.Size = UDim2.fromOffset(48, 48)
+        avatar.Position = UDim2.fromOffset(12, 14)
+        avatar.Image = imageId
+        avatar.Parent = card
+
+        local heading = Instance.new("TextLabel")
+        heading.Name = "Title"
+        heading.BackgroundTransparency = 1
+        heading.Position = UDim2.fromOffset(70, 12)
+        heading.Size = UDim2.new(1, -82, 0, 24)
+        heading.Font = Enum.Font.GothamBold
+        heading.Text = title
+        heading.TextColor3 = Color3.fromRGB(245, 245, 250)
+        heading.TextSize = 14
+        heading.TextXAlignment = Enum.TextXAlignment.Left
+        heading.Parent = card
+
+        local body = Instance.new("TextLabel")
+        body.Name = "Description"
+        body.BackgroundTransparency = 1
+        body.Position = UDim2.fromOffset(70, 36)
+        body.Size = UDim2.new(1, -82, 0, 30)
+        body.Font = Enum.Font.Gotham
+        body.Text = description
+        body.TextColor3 = Color3.fromRGB(180, 180, 192)
+        body.TextSize = 11
+        body.TextWrapped = true
+        body.TextXAlignment = Enum.TextXAlignment.Left
+        body.TextYAlignment = Enum.TextYAlignment.Top
+        body.Parent = card
+    end
+
+    addCredit("mk.9un9 & jjvvjvchcy",
+        "mk.9un9 — Creator of the main script.\njjvvjvchcy — Helper and project support.",
+        "", 1)
+    addCredit("Owner: mk.9un9", "Main creator and developer.",
+        "rbxassetid://99622741580749", 2)
+    addCredit("Helper: jjvvjvchcy", "Project assistance and support.",
+        "rbxassetid://96249584589976", 3)
+end
+
 
 UI:CreateSpotifyTab()
 
