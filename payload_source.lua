@@ -1,5 +1,5 @@
 print("\n" .. string.rep("=", 80))
-print("Yin Yang V39")
+print("NullX V39")
 print(string.rep("=", 80))
 
 local Players = game:GetService("Players")
@@ -65,7 +65,7 @@ function YYKitRole(obj, roles)
     if K and K.Role and obj then pcall(K.Role, obj, roles) end
     return obj
 end
--- v94 (pedido de Nick): caché local cifrada (carpeta "yyc", nombres sin significado). YYCacheGet(url) devuelve lo
+-- v94 (pedido de mk.9un1): caché local cifrada (carpeta "yyc", nombres sin significado). YYCacheGet(url) devuelve lo
 -- guardado al instante y en segundo plano baja la versión nueva para la próxima vez; si no hay nada guardado, descarga.
 function YYXor(s)
     local KEY = { 121, 55, 81, 33, 107, 90, 50, 35, 112, 76, 57, 118, 72, 52 }
@@ -382,7 +382,7 @@ GENV.YY_UnlockAll = (function()
         return UA2.slotsOn and UA2.extraLocked and type(idx) == "number" and idx > 6
     end
 
-    -- v86 (pedido de Nick): los emotes visuales de los slots 7-12 (segunda rueda) se guardan en un archivo y se
+    -- v86 (pedido de mk.9un1): los emotes visuales de los slots 7-12 (segunda rueda) se guardan en un archivo y se
     -- vuelven a poner al activar Unlock All de nuevo (solo si los slots 7-12 siguen siendo visuales).
     local EXTRA_FILE = "YinYang_UnlockSlots7a12.json"
     local function saveExtra()
@@ -2055,7 +2055,7 @@ local KeyLanguageTranslations = {
         step1 = "Get the link", step2 = "Complete the portal", step3 = "Paste your key",
     },
     es = {
-        brand_sub = "Nick • CLAVE 24H", title = "SISTEMA DE CLAVE", subtitle = "Acceso personal de 24 horas",
+        brand_sub = "mk.9un1 • CLAVE 24H", title = "SISTEMA DE CLAVE", subtitle = "Acceso personal de 24 horas",
         check = "VERIFICAR CLAVE", link = "OBTENER ENLACE", secure = "Verificación segura del servidor", checking = "…  VERIFICANDO",
         revalidating = "REVALIDANDO CLAVE GUARDADA", contacting = "CONTACTANDO AL SERVIDOR", accepted = "CLAVE ACEPTADA",
         loading = "CARGANDO BETA", access_granted = "ACCESO CONCEDIDO", invalid_format = "FORMATO INVÁLIDO",
@@ -2065,7 +2065,7 @@ local KeyLanguageTranslations = {
         step1 = "Obtené el enlace", step2 = "Completá el portal", step3 = "Pegá tu clave",
     },
     pt = {
-        brand_sub = "Yin Yang • CHAVE 24H", title = "SISTEMA DE CHAVE", subtitle = "Acesso pessoal de 24 horas",
+        brand_sub = "NullX • CHAVE 24H", title = "SISTEMA DE CHAVE", subtitle = "Acesso pessoal de 24 horas",
         check = "VERIFICAR CHAVE", link = "OBTER LINK", secure = "Verificação segura do servidor", checking = "…  VERIFICANDO",
         revalidating = "REVALIDANDO CHAVE SALVA", contacting = "CONTATANDO O SERVIDOR", accepted = "CHAVE ACEITA",
         loading = "CARREGANDO BETA", access_granted = "ACESSO CONCEDIDO", invalid_format = "FORMATO INVÁLIDO",
@@ -2075,7 +2075,7 @@ local KeyLanguageTranslations = {
         step1 = "Pegue o link", step2 = "Complete o portal", step3 = "Cole sua chave",
     },
     fr = {
-        brand_sub = "Yin Yang • CLÉ 24H", title = "SYSTÈME DE CLÉ", subtitle = "Accès personnel de 24 heures",
+        brand_sub = "NullX • CLÉ 24H", title = "SYSTÈME DE CLÉ", subtitle = "Accès personnel de 24 heures",
         check = "VÉRIFIER LA CLÉ", link = "OBTENIR LE LIEN", secure = "Vérification sécurisée du serveur", checking = "…  VÉRIFICATION",
         revalidating = "REVALIDATION DE LA CLÉ ENREGISTRÉE", contacting = "CONTACT DU SERVEUR", accepted = "CLÉ ACCEPTÉE",
         loading = "CHARGEMENT DE LA BETA", access_granted = "ACCÈS ACCORDÉ", invalid_format = "FORMAT INVALIDE",
@@ -2084,7 +2084,7 @@ local KeyLanguageTranslations = {
         no_file_support = "VOTRE EXECUTOR NE PREND PAS EN CHARGE LES FICHIERS",
     },
     de = {
-        brand_sub = "Yin Yang • 24H SCHLÜSSEL", title = "SCHLÜSSELSYSTEM", subtitle = "Persönlicher 24-Stunden-Zugang",
+        brand_sub = "NullX • 24H SCHLÜSSEL", title = "SCHLÜSSELSYSTEM", subtitle = "Persönlicher 24-Stunden-Zugang",
         check = "SCHLÜSSEL PRÜFEN", link = "LINK ERHALTEN", secure = "Sichere Serverüberprüfung", checking = "…  WIRD GEPRÜFT",
         revalidating = "GESPEICHERTEN SCHLÜSSEL PRÜFEN", contacting = "SERVER WIRD KONTAKTIERT", accepted = "SCHLÜSSEL AKZEPTIERT",
         loading = "BETA WIRD GELADEN", access_granted = "ZUGRIFF GEWÄHRT", invalid_format = "UNGÜLTIGES FORMAT",
@@ -2093,7 +2093,7 @@ local KeyLanguageTranslations = {
         no_file_support = "DEIN EXECUTOR UNTERSTÜTZT KEINE DATEIEN",
     },
     it = {
-        brand_sub = "Yin Yang • CHIAVE 24H", title = "SISTEMA CHIAVE", subtitle = "Accesso personale di 24 ore",
+        brand_sub = "NullX • CHIAVE 24H", title = "SISTEMA CHIAVE", subtitle = "Accesso personale di 24 ore",
         check = "VERIFICA CHIAVE", link = "OTTIENI LINK", secure = "Verifica sicura del server", checking = "…  VERIFICA",
         revalidating = "RIVERIFICA CHIAVE SALVATA", contacting = "CONTATTO CON IL SERVER", accepted = "CHIAVE ACCETTATA",
         loading = "CARICAMENTO BETA", access_granted = "ACCESSO CONSENTITO", invalid_format = "FORMATO NON VALIDO",
@@ -2102,7 +2102,7 @@ local KeyLanguageTranslations = {
         no_file_support = "IL TUO EXECUTOR NON SUPPORTA I FILE",
     },
     ru = {
-        brand_sub = "Yin Yang• КЛЮЧ НА 24 Ч", title = "СИСТЕМА КЛЮЧА", subtitle = "Персональный доступ на 24 часа",
+        brand_sub = "NullX• КЛЮЧ НА 24 Ч", title = "СИСТЕМА КЛЮЧА", subtitle = "Персональный доступ на 24 часа",
         check = "ПРОВЕРИТЬ КЛЮЧ", link = "ПОЛУЧИТЬ ССЫЛКУ", secure = "Безопасная проверка сервера", checking = "…  ПРОВЕРКА",
         revalidating = "ПОВТОРНАЯ ПРОВЕРКА СОХРАНЁННОГО КЛЮЧА", contacting = "СВЯЗЬ С СЕРВЕРОМ", accepted = "КЛЮЧ ПРИНЯТ",
         loading = "ЗАГРУЗКА БЕТА", access_granted = "ДОСТУП РАЗРЕШЁН", invalid_format = "НЕВЕРНЫЙ ФОРМАТ",
@@ -2111,7 +2111,7 @@ local KeyLanguageTranslations = {
         no_file_support = "ВАШ EXECUTOR НЕ ПОДДЕРЖИВАЕТ ФАЙЛЫ",
     },
     ja = {
-        brand_sub = "Yin Yang• 24時間キー", title = "キーシステム", subtitle = "24時間の個人アクセス",
+        brand_sub = "NullX• 24時間キー", title = "キーシステム", subtitle = "24時間の個人アクセス",
         check = "キーを確認", link = "リンクを取得", secure = "安全なサーバー検証", checking = "…  確認中",
         revalidating = "保存されたキーを再確認中", contacting = "サーバーに接続中", accepted = "キーが承認されました",
         loading = "ベータを読み込み中", access_granted = "アクセスが許可されました", invalid_format = "形式が無効です",
@@ -2120,7 +2120,7 @@ local KeyLanguageTranslations = {
         no_file_support = "お使いのExecutorはファイルに対応していません",
     },
     ko = {
-        brand_sub = "Yin Yang • 24시간 키", title = "키 시스템", subtitle = "24시간 개인 액세스",
+        brand_sub = "NullX • 24시간 키", title = "키 시스템", subtitle = "24시간 개인 액세스",
         check = "키 확인", link = "링크 받기", secure = "안전한 서버 확인", checking = "…  확인 중",
         revalidating = "저장된 키 재확인 중", contacting = "서버에 연결 중", accepted = "키 승인됨",
         loading = "베타 로드 중", access_granted = "접근 허용됨", invalid_format = "잘못된 형식",
@@ -2129,7 +2129,7 @@ local KeyLanguageTranslations = {
         no_file_support = "사용 중인 Executor는 파일을 지원하지 않습니다",
     },
     zh = {
-        brand_sub = "Yin Yang • 24小时密钥", title = "密钥系统", subtitle = "24小时个人访问",
+        brand_sub = "NullX • 24小时密钥", title = "密钥系统", subtitle = "24小时个人访问",
         check = "验证密钥", link = "获取链接", secure = "安全服务器验证", checking = "…  验证中",
         revalidating = "重新验证已保存的密钥", contacting = "正在连接服务器", accepted = "密钥已通过",
         loading = "正在加载测试版", access_granted = "已获得访问权限", invalid_format = "格式无效",
@@ -2446,7 +2446,7 @@ function createKeySystemUI()
     K.new("TextLabel", {
         BackgroundTransparency = 1,
         Font = Enum.Font.GothamBlack,
-        Text = "YIN YANG KEY",
+        Text = "NullX KEY",
         TextColor3 = T.Text,
         TextSize = 15,
         TextXAlignment = Enum.TextXAlignment.Left,
@@ -3386,7 +3386,7 @@ function showSocialPromoUI()
     end
 end
 
--- ===== INTRO YIN YANG: se reproduce al aceptar la key (~7 s, tocar la pantalla la salta) =====
+-- ===== INTRO NullX: se reproduce al aceptar la key (~7 s, tocar la pantalla la salta) =====
 -- Todo dentro de la función: no suma locales al chunk principal (límite de 200).
 function YYPlayIntro()
     local Players = game:GetService("Players")
@@ -3499,7 +3499,7 @@ function YYPlayIntro()
     	}),
     })
 
-    -- mitades blanca y negra que cruzan la pantalla (guiño al yin yang)
+    -- mitades blanca y negra que cruzan la pantalla (guiño al NullX)
     local halfW = new("Frame", {
     	Parent = gui, AnchorPoint = Vector2.new(1, 0.5), Position = UDim2.fromScale(0, 0.5),
     	Size = UDim2.fromScale(0.5, 1), BackgroundColor3 = WHITE, BorderSizePixel = 0, ZIndex = 2,
@@ -3859,7 +3859,7 @@ end
 --// Key system disabled: continue loading without showing the key prompt or validating a key.
 local ENABLE_KEY_SYSTEM_UI = false
 
--- v76 (pedido de Nick): despues de verificar la key, mini ventana de Yin Yang & Hydra para unirse al Discord (si quieren).
+-- v76 (pedido de mk.9un1): despues de verificar la key, mini ventana de NullX & Hydra para unirse al Discord (si quieren).
 -- Blanco y negro, sin emojis, traducida segun el idioma de la cuenta. No frena la carga del script (va en task.spawn).
 do
 	local TweenService = game:GetService("TweenService")
@@ -3914,7 +3914,7 @@ do
 
 		local fondo = N("Frame", {Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 1, BorderSizePixel = 0}, gui)
 
-		-- v3 (pedido de Nick): solo blanco y negro, sin emojis, sin lineas en los bordes
+		-- v3 (pedido de mk.9un1): solo blanco y negro, sin emojis, sin lineas en los bordes
 		local BLANCO = Color3.new(1, 1, 1)
 		local NEGRO = Color3.fromRGB(10, 10, 10)
 		local GRIS = Color3.fromRGB(150, 150, 150)
@@ -3941,7 +3941,7 @@ do
 		end
 
 		local chip = texto(1, L.aviso, 0.1, Enum.Font.GothamBold, GRIS)
-		local titulo = texto(2, "Yin Yang &amp; Hydra", 0.22, Enum.Font.GothamBlack)
+		local titulo = texto(2, "NullX &amp; Hydra", 0.22, Enum.Font.GothamBlack)
 		local tituloGrad = N("UIGradient", {Color = ColorSequence.new({ColorSequenceKeypoint.new(0, BLANCO), ColorSequenceKeypoint.new(0.5, Color3.fromRGB(175, 175, 175)), ColorSequenceKeypoint.new(1, BLANCO)})}, titulo)
 		local sub = texto(3, L.sub, 0.13, Enum.Font.GothamMedium, Color3.fromRGB(220, 220, 220))
 		local linea = N("Frame", {LayoutOrder = 4, Size = UDim2.new(0.55, 0, 0, 2), BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 2}, caja)
@@ -4623,7 +4623,7 @@ backCurrentSpeed = getgenv().BackJumpSpeed
 
 print("CONFIGURATION: Initialized")
 
-print("\nLoading Yin Yang v28 Final from GitHub...")
+print("\nLoading NullX v28 Final from GitHub...")
 
 local LIBRARY_LOAD_ATTEMPTS = 3
 local LIBRARY_LOAD_RETRY_WAIT = 1.5
@@ -4635,7 +4635,7 @@ local function notifyLoadStatus(text, duration, textEnglish)
     end)
     pcall(function()
         game:GetService("StarterGui"):SetCore("SendNotification", {
-            Title = "Yin Yang",
+            Title = "NullX",
             Text = text,
             Duration = duration or 6,
         })
@@ -4664,7 +4664,7 @@ for attempt = 1, LIBRARY_LOAD_ATTEMPTS do
     end
 
     lastLoadError = err
-    warn(string.format("[Yin Yang] Intento %d/%d de carga fallido: %s", attempt, LIBRARY_LOAD_ATTEMPTS, tostring(err)))
+    warn(string.format("[NullX] Intento %d/%d de carga fallido: %s", attempt, LIBRARY_LOAD_ATTEMPTS, tostring(err)))
 
     if attempt < LIBRARY_LOAD_ATTEMPTS then
         notifyLoadStatus("No se pudo cargar la interfaz, reintentando (" .. attempt .. "/" .. LIBRARY_LOAD_ATTEMPTS .. ")...", 4,
@@ -4676,11 +4676,11 @@ end
 if not success then
     notifyLoadStatus("No se pudo cargar la interfaz tras " .. LIBRARY_LOAD_ATTEMPTS .. " intentos. Revisa tu conexión y volvé a ejecutar el script.", 10,
         "Couldn't load the interface after " .. LIBRARY_LOAD_ATTEMPTS .. " tries. Check your connection and run the script again.")
-    error("ERROR: Failed to load Yin Yang v28 Final — " .. tostring(lastLoadError))
+    error("ERROR: Failed to load NullX v28 Final — " .. tostring(lastLoadError))
     return
 end
 
-print("LIBRARY: Yin Yang v28 Final loaded successfully")
+print("LIBRARY: NullX v28 Final loaded successfully")
 task.wait()
 
 print("SYSTEM: Initialization completed")
@@ -4711,7 +4711,7 @@ function GetSavedTheme()
     return theme
 end
 
-local UI = _G.YinYang:CreateWindow("NullX | Evade", GetSavedTheme(), {
+local UI = _G.YinYang:CreateWindow("NullX", GetSavedTheme(), {
     Chat = true,
     FanArt = true,
 })
@@ -4748,21 +4748,48 @@ pcall(function()
     end
 end)
 
---// Keep the main window title branded as NullX | Evade.
+-- Reemplaza unicamente el titulo principal por la imagen indicada.
+-- La libreria se crea de forma asincrona, por eso se busca durante unos segundos.
 task.spawn(function()
     local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
+    local titleLabel = nil
+
     for attempt = 1, 40 do
         for _, instance in ipairs(PlayerGui:GetDescendants()) do
             if instance:IsA("TextLabel")
-                and (instance.Text == "NullX | Evade" or instance.Text == "Yin Yang") then
-                instance.Text = "NullX | Evade"
+                and instance.Text == "NullX"
+                and math.abs(instance.Position.Y.Offset) <= 15
+                and instance.Parent
+                and not instance:FindFirstChild("YinYangTitleImage") then
+                titleLabel = instance
+                break
             end
         end
+
+        if titleLabel then break end
         task.wait(0.25)
     end
+
+    if not titleLabel then
+        warn("[NullX] No se encontro el TextLabel del titulo principal; no se modifico la interfaz.")
+        return
+    end
+
+    titleLabel.Text = ""
+
+    local titleImage = YYKitMake("ImageLabel")
+    titleImage.Name = "YinYangTitleImage"
+    titleImage.Position = titleLabel.Position
+    titleImage.Size = titleLabel.Size
+    titleImage.AnchorPoint = titleLabel.AnchorPoint
+    titleImage.BackgroundTransparency = 1
+    titleImage.Image = "rbxassetid://139893075722317"
+    titleImage.ScaleType = Enum.ScaleType.Fit
+    titleImage.ZIndex = titleLabel.ZIndex + 1
+    titleImage.Parent = titleLabel.Parent
 end)
 
--- v95 (pedido de Nick): la cámara delantera puede ir dentro del botón de cámara del juego (v68, por defecto) o como
+-- v95 (pedido de mk.9un1): la cámara delantera puede ir dentro del botón de cámara del juego (v68, por defecto) o como
 -- ícono aparte arriba (como antes de v68: botón "ReloadButton", tecla "Reload"). Se elige en Extra > CÁMARA y se guarda.
 YYFrontCam = { InButton = true }
 pcall(function()
@@ -5255,84 +5282,6 @@ local TabMap = UI:CreateTab("Map", "rbxassetid://76128319171861")
 local TabExtra = UI:CreateTab("Extra", "rbxassetid://84307555003447")
 local TabEmote = UI:CreateTab("Emote", "rbxassetid://97339999657987")
 local TabAvatar = UI:CreateTab("Avatar", "Avatar", "rbxassetid://91028192488544")
-local TabCredits = UI:CreateTab("Credits", "Credits", "rbxassetid://113840719109563")
-do
-    local page = TabCredits.Page
-    local layout = page:FindFirstChildOfClass("UIListLayout")
-    if not layout then
-        layout = Instance.new("UIListLayout")
-        layout.Padding = UDim.new(0, 8)
-        layout.SortOrder = Enum.SortOrder.LayoutOrder
-        layout.Parent = page
-    end
-
-    local sectionTitle = Instance.new("TextLabel")
-    sectionTitle.Name = "NullXCreditsHeader"
-    sectionTitle.BackgroundTransparency = 1
-    sectionTitle.Size = UDim2.new(1, -12, 0, 34)
-    sectionTitle.Font = Enum.Font.GothamBold
-    sectionTitle.Text = "Colaboración con NullX"
-    sectionTitle.TextColor3 = Color3.fromRGB(245, 245, 250)
-    sectionTitle.TextSize = 16
-    sectionTitle.TextXAlignment = Enum.TextXAlignment.Left
-    sectionTitle.LayoutOrder = 0
-    sectionTitle.Parent = page
-
-    local function addCredit(title, description, imageId, order)
-        local card = Instance.new("Frame")
-        card.Name = "NullXCredit_" .. tostring(order)
-        card.Size = UDim2.new(1, -12, 0, 76)
-        card.BackgroundColor3 = Color3.fromRGB(30, 30, 38)
-        card.BackgroundTransparency = 0.12
-        card.BorderSizePixel = 0
-        card.LayoutOrder = order
-        card.Parent = page
-        Instance.new("UICorner", card).CornerRadius = UDim.new(0, 10)
-
-        local avatar = Instance.new("ImageLabel")
-        avatar.Name = "Avatar"
-        avatar.BackgroundTransparency = 1
-        avatar.Size = UDim2.fromOffset(48, 48)
-        avatar.Position = UDim2.fromOffset(12, 14)
-        avatar.Image = imageId
-        avatar.Parent = card
-
-        local heading = Instance.new("TextLabel")
-        heading.Name = "Title"
-        heading.BackgroundTransparency = 1
-        heading.Position = UDim2.fromOffset(70, 12)
-        heading.Size = UDim2.new(1, -82, 0, 24)
-        heading.Font = Enum.Font.GothamBold
-        heading.Text = title
-        heading.TextColor3 = Color3.fromRGB(245, 245, 250)
-        heading.TextSize = 14
-        heading.TextXAlignment = Enum.TextXAlignment.Left
-        heading.Parent = card
-
-        local body = Instance.new("TextLabel")
-        body.Name = "Description"
-        body.BackgroundTransparency = 1
-        body.Position = UDim2.fromOffset(70, 36)
-        body.Size = UDim2.new(1, -82, 0, 30)
-        body.Font = Enum.Font.Gotham
-        body.Text = description
-        body.TextColor3 = Color3.fromRGB(180, 180, 192)
-        body.TextSize = 11
-        body.TextWrapped = true
-        body.TextXAlignment = Enum.TextXAlignment.Left
-        body.TextYAlignment = Enum.TextYAlignment.Top
-        body.Parent = card
-    end
-
-    addCredit("mk.9un9 & jjvvjvchcy",
-        "mk.9un9 — Creator of the main script.\njjvvjvchcy — Helper and project support.",
-        "", 1)
-    addCredit("Owner: mk.9un9", "Main creator and developer.",
-        "rbxassetid://99622741580749", 2)
-    addCredit("Helper: jjvvjvchcy", "Project assistance and support.",
-        "rbxassetid://96249584589976", 3)
-end
-
 
 UI:CreateSpotifyTab()
 
@@ -5924,7 +5873,7 @@ do
         end
     end
 
-    -- En una recarga de Yin Yang, desactivar el módulo anterior antes de crear uno nuevo.
+    -- En una recarga de NullX, desactivar el módulo anterior antes de crear uno nuevo.
     pcall(function()
         local g = getgenv()
         if g.YYPerformanceBoost and g.YYPerformanceBoost ~= P then
@@ -6179,10 +6128,10 @@ function YYPersistFlush()
 end
 
 -- ===== TIENDA PROPIA: botón "Pases" en la barra superior (reemplaza la bolsa de Roblox) =====
--- Verificado en CoreGui (to_nick.zip): la bolsa es CoreGui.RobloxGui.Modules.Chrome.Integrations.InExperienceShop.ShopEntrypoint
+-- Verificado en CoreGui (to_mk.9un1.zip): la bolsa es CoreGui.RobloxGui.Modules.Chrome.Integrations.InExperienceShop.ShopEntrypoint
 -- y se registra con ChromeUtils.setCoreGuiAvailability(..., Enum.CoreGuiType.ExperienceShop): escucha
 -- StarterGui.CoreGuiChangedSignal, así que StarterGui:SetCoreGuiEnabled(ExperienceShop, false) la oculta (API oficial).
--- Pases (IDs tomados del propio código): Yin Yang Colors 2026508642 (este script) · Yin Yang Studio Logos 2025722662 (librería).
+-- Pases (IDs tomados del propio código): NullX Colors 2026508642 (este script) · NullX Studio Logos 2025722662 (librería).
 -- Al comprar, los sistemas premium que ya existen escuchan PromptGamePassPurchaseFinished y se desbloquean solos.
 -- Funcion global (no local) por el limite de 200 registros del chunk principal.
 function setupPassesShop()
@@ -6192,9 +6141,9 @@ function setupPassesShop()
     local PlayerGui = LocalPlayer:WaitForChild("PlayerGui")
     local OWNERS = { "mousoza", "sephtis_morana" }
     local PASSES = {
-        { Id = 2026508642, Name = "Yin Yang Colors",
+        { Id = 2026508642, Name = "NullX Colors",
           Es = "Bordes animados y colores premium en la pestaña Color", En = "Animated borders and premium colors in the Color tab" },
-        { Id = 2025722662, Name = "Yin Yang Studio Logos",
+        { Id = 2025722662, Name = "NullX Studio Logos",
           Es = "Estudio de logos premium de la interfaz", En = "Premium logo studio for the interface" },
     }
     local State = {} -- [Id] = { owned = bool|nil, price = number|nil, icon = string|nil, name = string|nil }
@@ -6314,7 +6263,7 @@ function setupPassesShop()
         local vw = cam and cam.ViewportSize.X or 400
         local W = K.Window({Name = "YYPassesPanel", DisplayOrder = 260, IgnoreGuiInset = true, Modal = true, FlatHeader = true,
             Width = math.clamp(vw - 32, 240, 340), Radius = 20, Pad = 16, Gap = 10, TitleSize = 18,
-            Title = scriptText("Pases Yin Yang", "Yin Yang Passes"),
+            Title = scriptText("Pases NullX", "NullX Passes"),
             Subtitle = scriptText("Apoyá el script y desbloqueá extras", "Support the script and unlock extras"),
             OnClose = function() closePanel() return true end})
         Panel.Win, Panel.Gui = W, W.Gui
@@ -7900,7 +7849,7 @@ function setupHitboxStudioSection()
 end
 pcall(setupHitboxStudioSection)
 
--- ===== v81 (pedido de Nick): MOVER BOTONES (celular) · pestaña Extra =====
+-- ===== v81 (pedido de mk.9un1): MOVER BOTONES (celular) · pestaña Extra =====
 -- Botón (no toggle) que abre un modo editor: se ocultan la UI y el ícono flotante (ScreenGui de la librería) y
 -- arriba aparecen Guardar / Cancelar / Salir. Cada botón del juego se arrastra con el dedo.
 -- Botones: PlayerGui.Game.HUD.Mobile.{Left,Right}.Mobile.* (verificado en el dump de Evade 24/11) y el salto de
@@ -7908,7 +7857,7 @@ pcall(setupHitboxStudioSection)
 -- v82: + vida y velocidad (GameHud.Root.BottomLeft, se mueven juntas y se les cambia el tamaño) y objetos
 -- (Game.HUD.Mobile.Center.Equipment). Los marcos se dibujan en capas con los mismos márgenes de pantalla que la
 -- ScreenGui de cada botón (en v81 quedaban corridos a la izquierda por el margen de la cámara del celular).
--- v82: toggle "Quitar botones de Yin Yang" (Acercar, Tabla/stats y Pases de la barra de arriba).
+-- v82: toggle "Quitar botones de NullX" (Acercar, Tabla/stats y Pases de la barra de arriba).
 function setupMoverBotonesSection()
     local MB = { File = "YinYang_BotonesMovidos.json", Saved = {}, Editing = false, Applying = false }
     pcall(function()
@@ -8327,7 +8276,7 @@ function setupMoverBotonesSection()
     TabExtra:CreateLabel("Mové y achicá los botones del juego, el de saltar, vida y velocidad y los objetos (celular, en ronda).",
         "Move and resize the game buttons, jump, health and speed and the items (mobile, in a round).", 11)
     TabExtra:CreateButton("Mover botones", "Move buttons", function() task.spawn(startEditor) end)
-    TabExtra:CreateToggle("Quitar botones de Yin Yang", "Hide Yin Yang buttons", false, function(enabled)
+    TabExtra:CreateToggle("Quitar botones de NullX", "Hide NullX buttons", false, function(enabled)
         setHide(enabled == true)
     end)
     TabExtra:CreateDivider()
@@ -8335,7 +8284,7 @@ end
 pcall(setupMoverBotonesSection)
 
 -- ===== GANCHO DE AGARRE (Grapple Hook / Grapple Shot) · primero en la pestaña Extra =====
--- Verificado en el código del juego (to_nick.zip):
+-- Verificado en el código del juego (to_mk.9un1.zip):
 --   · Tirón: ReplicatedStorage.Objects.Game.ToolProfile.ViewmodelVisuals.Types.Grapple (cliente) clona su hijo
 --     "SpringConstraint" en cada enganche y lo une a HumanoidRootPart.VelPos → se modifica la PLANTILLA
 --     (sin require: también sirve en Solara). Al apagar se devuelven los valores originales.
@@ -14190,7 +14139,7 @@ function setupMoveRecorder()
 end
 pcall(setupMoveRecorder)
 
--- v95: dónde va la cámara delantera (pedido de Nick). Encendido = dentro del botón de cámara del juego (como ahora);
+-- v95: dónde va la cámara delantera (pedido de mk.9un1). Encendido = dentro del botón de cámara del juego (como ahora);
 -- apagado = ícono aparte arriba, como antes. Solo celular (la barra de arriba es táctil).
 YYPlace(TabExtra, 5.30)
 TabExtra:CreateToggle("Cámara delantera en el botón de cámara", "Front camera in the camera button", YYFrontCam.InButton ~= false, function(enabled)
@@ -14226,7 +14175,7 @@ UnlockExtrasHolder.BorderSizePixel = 0
 UnlockExtrasHolder.Parent = TabExtra._ContentParent or TabExtra.Page
 TabExtra:CreateDivider()
 
--- v84 (pedido de Nick): DOBLE RUEDA DE EMOTES. Al abrir la rueda de emotes del juego, si hay emotes en los
+-- v84 (pedido de mk.9un1): DOBLE RUEDA DE EMOTES. Al abrir la rueda de emotes del juego, si hay emotes en los
 -- slots 7-12 (pase "MoreEmotes" o Unlock All), aparece una segunda rueda al lado con la página 2.
 -- Se usa la misma clase de rueda del juego (ReplicatedStorage.Client.UI.Components.Wheel, verificada en el dump
 -- 24/11): la rueda derecha copia las vistas de la página 2 y, al elegir, la rueda original pasa a la página 2 y
@@ -14420,7 +14369,7 @@ function setupDobleRueda()
     end
 
     YYPlace(TabExtra, 7.205)
-    -- v95 (pedido de Nick): viene APAGADA; cada jugador decide si la usa (por si da bugs)
+    -- v95 (pedido de mk.9un1): viene APAGADA; cada jugador decide si la usa (por si da bugs)
     -- la elección de cada jugador se guarda (YinYang_DobleRueda.txt) y se respeta al volver a ejecutar
     local saved = false
     pcall(function() saved = isfile("YinYang_DobleRueda.txt") and readfile("YinYang_DobleRueda.txt") == "on" end)
@@ -14437,7 +14386,7 @@ function setupDobleRueda()
 end
 pcall(setupDobleRueda)
 
--- v87 (pedido de Nick): EMOTE RÁPIDO. Mini botón en pantalla con la vista del emote (maniquí/objeto 3D, igual que la
+-- v87 (pedido de mk.9un1): EMOTE RÁPIDO. Mini botón en pantalla con la vista del emote (maniquí/objeto 3D, igual que la
 -- rueda: ItemVisual.Model sobre la ViewportFrame "Preview" de EmoteWheel) y flechas < > para elegir entre los emotes
 -- equipados en la rueda (EmoteSlot_1..12 de Loadout; con Unlock All incluye los visuales). Tocar = hace el emote
 -- (CharacterTask "Emote", id, igual que la rueda); tocar otra vez = lo corta ("Emote", 0). Si el emote termina solo,
@@ -14714,7 +14663,7 @@ function setupEmoteRapido()
 end
 pcall(setupEmoteRapido)
 
--- v90 (pedido de Nick): OBJETO RÁPIDO. Como "Emote rápido" pero para los objetos de la rueda USABLES: un botón en
+-- v90 (pedido de mk.9un1): OBJETO RÁPIDO. Como "Emote rápido" pero para los objetos de la rueda USABLES: un botón en
 -- pantalla con el ícono del objeto, cuántos te quedan y flechas < > para elegir entre los 4 que tengas equipados
 -- (ConsumableSlot_1..4 de Loadout). Tocar = lo usa, igual que elegirlo en la rueda (UsablesWheel.pick, dump 24/11:
 -- ToolProfile:AttemptEquip(ItemLinks.ToolFor(id).Name) o AttemptEquip("Hammer", id)). Se arrastra para moverlo.
@@ -15419,7 +15368,7 @@ local AC = {
     Angle = 20,
     Busy = false,
     SkinTarget = "All",
-    -- v79 (pedido de Nick): ajustes visuales propios del catálogo (botón ⚙), guardados en su archivo
+    -- v79 (pedido de mk.9un1): ajustes visuales propios del catálogo (botón ⚙), guardados en su archivo
     Visual = { Preview = "M", Zoom = "Normal", Spin = true, SpinSpeed = "Normal", Backdrop = "None", Cards = "Normal", HD = true, V80 = true },
     VisualFile = "YinYang_CatalogVisual.json",
 }
@@ -15430,7 +15379,7 @@ pcall(function()
             for k, v in pairs(data) do
                 if AC.Visual[k] ~= nil and type(v) == type(AC.Visual[k]) then AC.Visual[k] = v end
             end
-            -- v80 (pedido de Nick): sin el fondo transparente detrás del personaje (una sola vez para configs viejas)
+            -- v80 (pedido de mk.9un1): sin el fondo transparente detrás del personaje (una sola vez para configs viejas)
             if data.V80 == nil then AC.Visual.Backdrop = "None" end
         end
     end
@@ -18761,7 +18710,7 @@ do
             if n then Flick.Range = math.clamp(n, 3, 12) end
         end
     )
-    -- v92 (pedido de Nick): MARCAR CACTUS Y REJAS. Marca con un contorno los objetos finos cercanos (el mismo criterio
+    -- v92 (pedido de mk.9un1): MARCAR CACTUS Y REJAS. Marca con un contorno los objetos finos cercanos (el mismo criterio
     -- que usa el giro inteligente: flickIsThin) para planear el fence hop desde lejos. Se busca cada 1 s alrededor tuyo
     -- (GetPartBoundsInRadius), se ignoran personajes, efectos, lo que no choca, lo invisible y lo más bajo que 2,5 studs.
     -- Se marcan los 60 más cercanos (contornos SelectionBox: no tienen el límite de 31 de Highlight).
@@ -19067,12 +19016,12 @@ do
     TabMove:CreateDivider()
 end
 
--- ===== Yin Yang Goat v4 (v48) =====
+-- ===== NullX Goat v4 (v48) =====
 -- v4: predice el aterrizaje siguiendo la parábola real (choca con paredes/techos), si ya vas a caer sobre algo chico no
 -- corrige nada, elige el punto de la cara de arriba más cercano (no el centro), descarta objetos que necesitarían un
 -- tirón imposible o que tienen una pared en el medio, y el desplazamiento acelera y frena suave (no empuje constante).
 -- (Debajo queda la descripción original de v3.)
--- ===== Yin Yang Goat v3 (aterrizaje asistido, planeo temprano) =====
+-- ===== NullX Goat v3 (aterrizaje asistido, planeo temprano) =====
 -- Apenas empiezas a caer predice DONDE vas a aterrizar (posicion + velocidad horizontal x tiempo de caida)
 -- y busca el objeto PEQUENO mas cercano a ese punto (cactus, etc.; ignora pisos y casas grandes).
 -- Te acerca de a poco por frame, repartido en el tiempo que falta para el impacto, con limite de velocidad lateral.
@@ -19435,7 +19384,7 @@ do
                     local ok, err = pcall(goatStep, dt)
                     if not ok and tostring(err) ~= lastErr then
                         lastErr = tostring(err)
-                        warn("[Yin Yang Goat] " .. lastErr)
+                        warn("[NullX Goat] " .. lastErr)
                     end
                 end)
             end
@@ -19565,7 +19514,7 @@ do
     TabMove:CreateDivider()
 end
 
--- ===== MOVIMIENTOS YIN YANG (v58): Timón aéreo · Paso fantasma · Destello · Inercia viva ·
+-- ===== MOVIMIENTOS NullX (v58): Timón aéreo · Paso fantasma · Destello · Inercia viva ·
 -- =====                             Muro eterno · Rebote de pared · Crucero · Pixel surf =====
 -- Verificado en el código de Evade (ReplicatedStorage.Objects.Game.Character.Client.Movement, dumps 25/09 y 19/10):
 --   * La velocidad horizontal NO es la de la física: es DataRegistry "Velocity" (studs/s x 90, plano XZ). Cada frame
@@ -27636,7 +27585,7 @@ local speedHookDiagLabel = TabEmote:CreateLabel(
     11
 )
 
--- v91 (pedido de Nick): PRUEBA "¿los demás ven el emote?". Reproduce la animación del emote elegido en la lista de
+-- v91 (pedido de mk.9un1): PRUEBA "¿los demás ven el emote?". Reproduce la animación del emote elegido en la lista de
 -- abajo (cambio de emote) en tu PERSONAJE REAL (LocalPlayer.Character), no en la copia visual de workspace.Rigs
 -- (esa la arma cada cliente con RigService y nunca le llega a nadie). Dura 10 s. Si el amigo la ve, las animaciones
 -- de tu personaje real llegan a los demás. En la consola queda "[Prueba emote]" con lo que pasó de tu lado.
@@ -27842,7 +27791,7 @@ print("OK: EVADE v5.2 BETA - FULLY FUNCTIONAL")
 print(string.rep("=", 80))
 
 print("\nSUMMARY:")
-print("   ✓ Yin Yang v27 Final library loaded")
+print("   ✓ NullX v27 Final library loaded")
 print("   ✓ UI with 2 tabs (Move + Map)")
 print("   ✓ FloatingToggle on all options")
 print("   ✓ Frontal Jump ADDED to Move")
@@ -28272,7 +28221,7 @@ local function isGameStateColor(entry, value)
 end
 
 -- ---------- bordes animados (UIGradient + tween nativo en bucle: sin loops de Lua por frame) ----------
-HC.Anim = { Mode = "off", Speed = "normal", Style = "spin", Locked = true } -- Locked: sin el pase "Yin Yang Colors" no se animan
+HC.Anim = { Mode = "off", Speed = "normal", Style = "spin", Locked = true } -- Locked: sin el pase "NullX Colors" no se animan
 HC.AnimFile = "YinYang_HudAnim.json"
 HC.AnimGrads = setmetatable({}, { __mode = "k" }) -- [inst] = UIGradient puesto por el script
 local ANIM_SPEEDS = { slow = 6, normal = 3, fast = 1.4 }
@@ -29854,7 +29803,7 @@ local function buildThemeCards()
 
 
     -- =====================================================================
-    -- PREMIUM "Yin Yang Colors" (gamepass 2026508642): bordes animados
+    -- PREMIUM "NullX Colors" (gamepass 2026508642): bordes animados
     -- =====================================================================
     -- El pase queda en la CUENTA de Roblox: se consulta a Roblox cada vez que carga el script.
     -- El archivo local solo se usa si Roblox no responde. En su propia función por el límite de locales.
@@ -29989,7 +29938,7 @@ local function buildThemeCards()
         local headLock = drawLock(icon, 28, Z + 3)
         KeyTweenService:Create(headLock, TweenInfo.new(1.6, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Position = UDim2.new(0.5, 0, 0.5, -3) }):Play()
         goldChip(head, "PREMIUM", "PREMIUM", 10, Z + 3, { Position = UDim2.fromOffset(68, 0) })
-        textLabel(head, "Yin Yang Colors", "Yin Yang Colors", 17, Enum.Font.GothamBlack, "Text", { Size = UDim2.new(1, -110, 0, 22), Position = UDim2.fromOffset(68, 20), ZIndex = Z + 3 })
+        textLabel(head, "NullX Colors", "NullX Colors", 17, Enum.Font.GothamBlack, "Text", { Size = UDim2.new(1, -110, 0, 22), Position = UDim2.fromOffset(68, 20), ZIndex = Z + 3 })
         textLabel(head, "Bordes animados para tu HUD", "Animated borders for your HUD", 10, Enum.Font.GothamMedium, "TextDim", { Size = UDim2.new(1, -110, 0, 14), Position = UDim2.fromOffset(68, 42), ZIndex = Z + 3 })
         local closeBtn = new("TextButton", { Size = UDim2.fromOffset(28, 28), AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, 0, 0, 0), BackgroundColor3 = pal().Secondary, Text = "×", TextColor3 = pal().Text, TextSize = 19, Font = Enum.Font.GothamBold, AutoButtonColor = false, ZIndex = Z + 4 }, head)
         closeBtn:SetAttribute("ThemeRole", "Secondary")
@@ -30188,7 +30137,7 @@ local function buildThemeCards()
             if PR.checking then
                 setBilingual(status, "Verificando tu cuenta...", "Checking your account...")
             elseif owned then
-                setBilingual(status, "¡Listo! Ya tenés Yin Yang Colors", "Done! You now have Yin Yang Colors")
+                setBilingual(status, "¡Listo! Ya tenés NullX Colors", "Done! You now have NullX Colors")
                 task.delay(0.9, closeSheet)
             else
                 setBilingual(status, "Todavía no figura la compra en tu cuenta", "The purchase isn't on your account yet")
@@ -32744,7 +32693,7 @@ function setupGuideTab()
                     { n = { "5 · Ajustes y Favs", "5 · Settings and Favs" }, demo = "segments", s = { "Dos pestañas que trae la interfaz.", "Two tabs built into the interface." },
                       h = { "Favs junta las opciones que marcaste con ★ (con sus sliders) y se divide por la pestaña de la que vienen. Ajustes está dividido en General, Interfaz, Flotantes y Rendimiento. Todo lo explica la categoría Interfaz de esta guía.", "Favs groups the options you starred (with their sliders), split by the tab they come from. Settings is split into General, Interface, Floating and Performance. The Interface category of this guide explains it all." } },
                     { n = { "6 · Pases", "6 · Passes" }, s = { "Botón de bolsa en la barra de arriba.", "Bag button in the top bar." },
-                      h = { "Abre la tienda de Yin Yang con nuestros pases. Los pases quedan en tu cuenta de Roblox para siempre.", "Opens the Yin Yang shop with our passes. Passes stay on your Roblox account forever." } },
+                      h = { "Abre la tienda de NullX con nuestros pases. Los pases quedan en tu cuenta de Roblox para siempre.", "Opens the NullX shop with our passes. Passes stay on your Roblox account forever." } },
                     { n = { "7 · Buscar en esta guía", "7 · Search this guide" }, new = true, demo = "search", s = { "El buscador de arriba encuentra cualquier opción.", "The search box at the top finds any option." },
                       h = { "Escribí al menos 2 letras: aparecen las opciones de todas las pestañas que coinciden, con la pestaña de la que son. Busca en el nombre, el resumen y los sliders.", "Type at least 2 letters: matching options from every tab show up, with the tab they belong to. It searches the name, summary and sliders." } },
                 } },
@@ -32755,7 +32704,7 @@ function setupGuideTab()
                           { "Solo celular", "solo aparece si jugás en celular.", "only shows if you play on mobile." },
                           { "No en Solara", "no funciona con el ejecutor Solara.", "doesn't work with the Solara executor." },
                           { "Solo lo ves vos", "es visual: los demás no lo ven.", "it's visual: others don't see it." },
-                          { "Premium", "necesita el pase Yin Yang Colors.", "needs the Yin Yang Colors pass." },
+                          { "Premium", "necesita el pase NullX Colors.", "needs the NullX Colors pass." },
                       } },
                 } },
                 { "PALABRAS QUE VAS A VER", "WORDS YOU'LL SEE", {
@@ -32911,7 +32860,7 @@ function setupGuideTab()
                 { "FARM", "FARM", {
                     { n = { "Auto ticket", "Auto Ticket" }, t = { "FLOAT" }, s = { "Te lleva solo a juntar los tickets.", "Takes you to collect the tickets by itself." },
                       sl = { { "Ticket Speed %", "qué tan rápido se desliza hasta cada ticket.", "how fast it glides to each ticket." }, { "Teleport directo", "en vez de deslizarse, te teletransporta directo al ticket.", "instead of gliding, it teleports you straight to the ticket." } } },
-                    { n = { "AFK Map", "AFK Map" }, t = { "FLOAT" }, s = { "Arma un mapa propio de Yin Yang y te lleva ahí.", "Builds our own Yin Yang map and takes you there." }, h = { "Sirve para quedarte AFK tranquilo. Al apagarlo se borra.", "Good to stay AFK safely. It's removed when you turn it off." } },
+                    { n = { "AFK Map", "AFK Map" }, t = { "FLOAT" }, s = { "Arma un mapa propio de NullX y te lleva ahí.", "Builds our own NullX map and takes you there." }, h = { "Sirve para quedarte AFK tranquilo. Al apagarlo se borra.", "Good to stay AFK safely. It's removed when you turn it off." } },
                     { n = { "Grow a Garden", "Grow a Garden" }, t = { "FLOAT" }, s = { "Igual que AFK Map, con un mapa estilo Grow a Garden.", "Same as AFK Map, with a Grow a Garden style map." } },
                     { n = { "Anti AFK", "Anti AFK" }, t = { "FLOAT" }, s = { "Evita que Roblox te saque por estar quieto.", "Stops Roblox from kicking you for being idle." }, h = { "Simula un movimiento cada 60 segundos.", "Simulates an input every 60 seconds." } },
                 } },
@@ -33051,7 +33000,7 @@ function setupGuideTab()
             Sections = {
                 { "COLORES DEL HUD", "HUD COLORS", {
                     { n = { "Elementos del HUD", "HUD elements" }, t = { "VISUAL" }, s = { "Cambiá el color de ruedas, vida, velocidad y botones.", "Change the color of wheels, health, speed and buttons." }, h = { "Elegí un elemento, después la parte (ícono, fondo o borde) y el color. Se guarda solo. Vida, velocidad y ruedas usan el HUD nuevo de Evade (las ruedas solo tienen Fondo).", "Pick an element, then the part (icon, background or border) and the color. It saves by itself. Health, speed and wheels use Evade's new HUD (wheels only have Background)." } },
-                    { n = { "Tabla de jugadores", "Player board" }, t = { "MOBILE" }, s = { "El botón de tabla de la barra de arriba abre la tabla de Yin Yang.", "The board button in the top bar opens the Yin Yang board." }, h = { "Arriba: TU CUENTA con tu nivel, XP (cuánta tenés, cuánta falta y %), tokens y puntos. Por jugador: foto con su nivel, racha, estado (vivo, caído, lo llevan, cargando), distancia, velocidad y bot más cerca. Tocá un jugador para más datos. Se ordena por racha, nivel, tiempo o cercanía. La XP y las monedas de los demás no las envía el juego, por eso solo se ven las tuyas.", "On top: YOUR ACCOUNT with your level, XP (how much you have, how much is left and %), tokens and points. Per player: photo with level, streak, state (alive, downed, carried, carrying), distance, speed and nearest bot. Tap a player for more. Sort by streak, level, time or distance. The game doesn't send other players' XP and currencies, so only yours show." } },
+                    { n = { "Tabla de jugadores", "Player board" }, t = { "MOBILE" }, s = { "El botón de tabla de la barra de arriba abre la tabla de NullX.", "The board button in the top bar opens the NullX board." }, h = { "Arriba: TU CUENTA con tu nivel, XP (cuánta tenés, cuánta falta y %), tokens y puntos. Por jugador: foto con su nivel, racha, estado (vivo, caído, lo llevan, cargando), distancia, velocidad y bot más cerca. Tocá un jugador para más datos. Se ordena por racha, nivel, tiempo o cercanía. La XP y las monedas de los demás no las envía el juego, por eso solo se ven las tuyas.", "On top: YOUR ACCOUNT with your level, XP (how much you have, how much is left and %), tokens and points. Per player: photo with level, streak, state (alive, downed, carried, carrying), distance, speed and nearest bot. Tap a player for more. Sort by streak, level, time or distance. The game doesn't send other players' XP and currencies, so only yours show." } },
                     { n = { "Barra de arriba", "Top bar" }, t = { "VISUAL" }, s = { "También podés pintar Zoom, Cámara, Tabla y Pases.", "You can also paint Zoom, Camera, Board and Passes." } },
                     { n = { "Temas rápidos", "Quick themes" }, t = { "VISUAL" }, s = { "Un toque y todo el HUD cambia de estilo.", "One tap and the whole HUD changes style." } },
                     { n = { "Bordes animados", "Animated borders" }, t = { "PREMIUM", "VISUAL" }, s = { "Bordes con un degradado en movimiento.", "Borders with a moving gradient." },
@@ -33103,7 +33052,7 @@ function setupGuideTab()
     K.Page.Guide(page, {
         Data = GUIDE, Tags = TAGS, T = scriptText, Start = "start", Badge = "?",
         TagColors = { PREMIUM = Color3.fromRGB(255, 200, 60), NOSOLARA = Color3.fromRGB(255, 130, 120) },
-        Title = { "GUÍA YIN YANG", "YIN YANG GUIDE" },
+        Title = { "GUÍA NullX", "NullX GUIDE" },
         Subtitle = { "Aprendé cada opción en segundos.", "Learn every option in seconds." },
         Placeholder = { "Buscar una opción… (ej: salto, gancho)", "Search an option… (e.g. jump, grapple)" },
         NotFound = function(q)
